@@ -15,18 +15,12 @@ function SideNav() {
         },
         {
             id: 2,
-            name: "Incomes",
-            icon: CircleDollarSign,
-            path: "/dashboard/incomes"
-        },
-        {
-            id: 3,
             name: "Budgets",
             icon: PiggyBank,
             path: "/dashboard/budgets"
         },
         {
-            id: 4,
+            id: 3,
             name: "Expenses",
             icon: ReceiptText,
             path: "/dashboard/expenses"

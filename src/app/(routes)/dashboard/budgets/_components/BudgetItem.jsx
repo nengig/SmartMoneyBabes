@@ -31,7 +31,7 @@ function BudgetItem({ budget }) {
                             ${budget.totalSpend ? budget.totalSpend : 0} Spend
                         </h2>
                         <h2 className="text-xs text-pink-300">
-                            ${budget.amount - budget.totalSpend} Remaining
+                            ${ (budget.amount - budget.totalSpend).toFixed(2) } Remaining
                         </h2>
                     </div>
                     <div

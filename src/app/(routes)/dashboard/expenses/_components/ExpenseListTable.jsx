@@ -30,15 +30,15 @@ function ExpenseListTable({ expensesList, refreshData }) {
             {expensesList.map((expenses, index) => (
                 <div key={index} className="grid grid-cols-4 bg-pink-50 rounded-bl-xl rounded-br-xl p-2 
                 text-pink-400 font-light font-mono">
-                    <h2 >{expenses.name}</h2>
-                    <h2>{expenses.amount}</h2>
-                    <h2>{expenses.createdAt}</h2>
-                    <h2
+                    <p className="min-w-0 break-words text-xs md:text-lg">{expenses.name}</p>
+                    <p className="min-w-0 break-words text-xs md:text-lg">{expenses.amount}</p>
+                    <p className="min-w-0 break-words text-xs md:text-lg">{expenses.createdAt}</p>
+                    <p  
                         onClick={() => deleteExpense(expenses)}
-                        className="text-red-500 cursor-pointer"
+                        className="text-red-500 cursor-pointer min-w-0 break-words text-xs md:text-lg"
                     >
                         Delete
-                    </h2>
+                    </p>
                     {/* <h2>
             <Trash
               className="text-red-500 cursor-pointer"

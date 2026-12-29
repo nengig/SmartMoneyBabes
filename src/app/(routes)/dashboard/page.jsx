@@ -11,7 +11,6 @@ import BudgetItem from "./budgets/_components/BudgetItem"
 function Dashboard() {
     const { user } = useUser()
     const [budgetList, setBudgetList] = useState([])
-    const [incomeList, setIncomeList] = useState([])
     const [expenseList, setExpenseList] = useState([])
     const userTerms = ["Hello, Gorgeous", "Hello, Beautiful", "Hey, Babes", "Hello, Sweetie", "Hi, Darling", "Hello, Love"]
     const [userTerm, setUserTerm] = useState(" ")
@@ -41,7 +40,6 @@ function Dashboard() {
             .orderBy(desc(Budgets.id));
         setBudgetList(result);
         getAllExpenses();
-        getIncomeList();
     }
     const getAllExpenses = async () => {
         const result = await db
@@ -57,23 +55,7 @@ function Dashboard() {
             .orderBy(desc(Expenses.id));
         setExpenseList(result);
     };
-    const getIncomeList = async () => {
-        try {
-            const result = await db
-                .select({
-                    ...getTableColumns(Incomes),
-                    totalAmount: sql`SUM(CAST(${Incomes.amount} AS NUMERIC))`.mapWith(
-                        Number
-                    ),
-                })
-                .from(Incomes)
-                .groupBy(Incomes.id); // Assuming you want to group by ID or any other relevant column
-
-            setIncomeList(result);
-        } catch (error) {
-            console.error("Error fetching income list:", error);
-        }
-    };
+    
     return (
         <div className='p-8'>
             <h2 className="font-bold text-4xl text-pink-800 font-serif">{userTerm} </h2>
@@ -82,7 +64,7 @@ function Dashboard() {
             (<p className="text-pink-300 font-mono">Create budgets and expenses to start manging your money.</p>)
             }
             
-            <CardInfo budgetList={budgetList} incomeList={incomeList} />
+            <CardInfo budgetList={budgetList} />
             <div className="grid grid-cols-1 lg:grid-cols-3 mt-6 gap-5">
                 <div className="lg:col-span-2">
                     <BarChartDashboard budgetList={budgetList} />

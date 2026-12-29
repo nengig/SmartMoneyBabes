@@ -2,33 +2,27 @@ import { PiggyBank, ReceiptText, Wallet, Sparkles, CircleDollarSign } from "luci
 import React, { useEffect, useState } from "react";
 import formatNumber from "../../../../../utils";
 
-function CardInfo({ budgetList, incomeList }) {
+function CardInfo({ budgetList }) {
     const [totalBudget, setTotalBudget] = useState(0)
     const [totalSpend, setTotalSpend] = useState(0)
-    const [totalIncome, setTotalIncome] = useState(0)
 
     useEffect(() => {
-        if (budgetList.length > 0 || incomeList.length > 0) {
+        if (budgetList.length > 0 ) {
             CalculateCardInfo();
         }
-    }, [budgetList, incomeList])
+    }, [budgetList, ])
 
 
     const CalculateCardInfo = () => {
         let totalBudget_ = 0
-        let totalIncome_ = 0
         let totalSpend_ = 0
 
         budgetList.forEach((element) => {
             totalBudget_ = totalBudget_ + Number(element.amount)
             totalSpend_ = totalSpend_ + element.totalSpend
         });
-        incomeList.forEach((element) => {
-            totalIncome_ = totalIncome_ + element.totalAmount
-        });
-
+      
         setTotalBudget(totalBudget_)
-        setTotalIncome(totalIncome_)
         setTotalSpend(totalSpend_)
     }
 
@@ -78,13 +72,7 @@ function CardInfo({ budgetList, incomeList }) {
                     {/* </div> */}
 
                     {/* <div className="mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"> */}
-                    <div className="p-7 mt-7 border rounded-2xl flex items-center justify-between bg-pink-100">
-                        <div>
-                            <CircleDollarSign className="rounded-full bg-pink-600 p-3 h-20 w-20 text-white" />
-                            <h2 className="text-sm text-pink-800 mt-4">Sum of Income Streams</h2>
-                        </div>
-                        <h2 className="font-bold text-2xl text-pink-800">{formatNumber(totalIncome)}</h2>
-                    </div>
+                    
                     {/* <CircleDollarSign className="rounded-full bg-blue-800 p-3 h-12 w-12 text-white" /> */}
 
                     {/* </div> */}
